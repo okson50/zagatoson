@@ -410,7 +410,7 @@
 
   /* ----- 연락처 저장 (vCard) : 업무용 명함 정보 중심 ----- */
   $('#btn-vcard').addEventListener('click',function(){
-    var v=['BEGIN:VCARD','VERSION:3.0','N:Son;Jinsung;;;','FN:손진성 (Jinsung Son)','ORG:iWORKS;디지털인프라사업본부','TITLE:디지털인프라사업본부장 · DC SQUARE 편집인',
+    var v=['BEGIN:VCARD','VERSION:3.0','N:손;진성;;;','FN:손진성','X-PHONETIC-LAST-NAME:Son','X-PHONETIC-FIRST-NAME:Jinsung','NICKNAME:Jinsung Son','ORG:iWORKS;디지털인프라사업본부','TITLE:디지털인프라사업본부장 · DC SQUARE 편집인',
       'TEL;TYPE=CELL,VOICE:'+(lang==='en'?'+82-10-2003-3009':'010-2003-3009'),'EMAIL;TYPE=INTERNET,WORK:okson@iworks.kr','URL:'+SITE_URL,'URL:https://dcsquare.net','URL:https://www.linkedin.com/in/okson/',
       'NOTE:IBM Champion 2021–2026 · Road & MTB rider (strava.com/athletes/6415499)','END:VCARD'].join('\r\n');
     var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([v],{type:'text/vcard;charset=utf-8'})); a.download='jinsung-son.vcf';
