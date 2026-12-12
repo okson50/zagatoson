@@ -53,7 +53,8 @@
     "alternateName": ["Jinsung Son", "OKson"],
     "url": "https://zagatoson.com/",
     "image": "https://dcsquare.net/wp-content/uploads/2026/11/son-jinsung-profile-e1793614321786.jpg",
-    "email": "mailto:zagatoson@gmail.com",
+    "email": "mailto:okson@iworks.kr",
+    "telephone": "+82-10-2003-3009",
     "jobTitle": "디지털인프라사업본부장",
     "worksFor": {"@type": "Organization", "name": "아이웍스 (iWORKS)", "url": "https://iworks.kr"},
     "description": "IT 인프라·데이터센터 전문가. 아이웍스 디지털인프라사업본부장, IT 인프라 전문 미디어 DC SQUARE 편집인, IBM Champion 2021–2026. 주말에는 로드·MTB 라이더.",
@@ -171,6 +172,7 @@
   .act span{font-size:12px;color:var(--sub)}
   .act.kakao{background:#FEE500;border-color:#e6cf00;color:#191919}
   .act.kakao span{color:#4b4b2b}
+  .act.wide{grid-column:1/-1}
 
   footer{text-align:center;font-size:12px;color:var(--sub);margin-top:30px;line-height:1.8}
   footer a{text-decoration:underline;text-underline-offset:2px}
@@ -282,10 +284,11 @@
   <section id="contact" aria-labelledby="h-contact">
     <div class="sec"><h2 id="h-contact" data-ko="연락하기" data-en="CONTACT">연락하기</h2></div>
     <div class="acts">
-      <a class="act" href="https://dcsquare.net/consulting/" data-track="consulting" target="_blank" rel="noopener"><b data-ko="🛠️ 인프라 상담" data-en="🛠️ Infra Consulting">🛠️ 인프라 상담</b><span data-ko="서버·스토리지·GPU·DC 도입" data-en="Server · Storage · GPU · DC">서버·스토리지·GPU·DC 도입</span></a>
+      <a class="act" href="tel:+821020033009" id="tel-link" data-track="phone"><b data-ko="📞 전화하기" data-en="📞 Call">📞 전화하기</b><span data-ko="010-2003-3009" data-en="+82-10-2003-3009">010-2003-3009</span></a>
       <a class="act kakao" href="https://open.kakao.com/o/sWf3m9Ui" data-track="kakao_openchat" target="_blank" rel="noopener"><b data-ko="💬 1:1 채팅" data-en="💬 1:1 Chat">💬 1:1 채팅</b><span data-ko="카카오톡 오픈채팅" data-en="KakaoTalk Open Chat">카카오톡 오픈채팅</span></a>
-      <button class="act" type="button" id="btn-vcard" data-track="vcard"><b data-ko="📇 연락처 저장" data-en="📇 Save Contact">📇 연락처 저장</b><span data-ko="휴대폰 주소록에 추가" data-en="Add to your phone">휴대폰 주소록에 추가</span></button>
-      <a class="act" href="mailto:zagatoson@gmail.com" data-track="email"><b data-ko="✉️ 이메일" data-en="✉️ Email">✉️ 이메일</b><span>zagatoson@gmail.com</span></a>
+      <a class="act" href="mailto:okson@iworks.kr" data-track="email"><b data-ko="✉️ 이메일" data-en="✉️ Email">✉️ 이메일</b><span>okson@iworks.kr</span></a>
+      <a class="act" href="https://dcsquare.net/consulting/" data-track="consulting" target="_blank" rel="noopener"><b data-ko="🛠️ 인프라 상담" data-en="🛠️ Infra Consulting">🛠️ 인프라 상담</b><span data-ko="서버·스토리지·GPU·DC 도입" data-en="Server · Storage · GPU · DC">서버·스토리지·GPU·DC 도입</span></a>
+      <button class="act wide" type="button" id="btn-vcard" data-track="vcard"><b data-ko="📇 연락처 저장" data-en="📇 Save Contact">📇 연락처 저장</b><span data-ko="전화번호·이메일을 휴대폰 주소록에 바로 추가" data-en="Add my phone and email to your contacts">전화번호·이메일을 휴대폰 주소록에 바로 추가</span></button>
     </div>
   </section>
   </main>
@@ -408,7 +411,7 @@
   /* ----- 연락처 저장 (vCard) : 업무용 명함 정보 중심 ----- */
   $('#btn-vcard').addEventListener('click',function(){
     var v=['BEGIN:VCARD','VERSION:3.0','N:Son;Jinsung;;;','FN:손진성 (Jinsung Son)','ORG:iWORKS;디지털인프라사업본부','TITLE:디지털인프라사업본부장 · DC SQUARE 편집인',
-      'EMAIL;TYPE=INTERNET:zagatoson@gmail.com','URL:'+SITE_URL,'URL:https://dcsquare.net','URL:https://www.linkedin.com/in/okson/',
+      'TEL;TYPE=CELL,VOICE:'+(lang==='en'?'+82-10-2003-3009':'010-2003-3009'),'EMAIL;TYPE=INTERNET,WORK:okson@iworks.kr','URL:'+SITE_URL,'URL:https://dcsquare.net','URL:https://www.linkedin.com/in/okson/',
       'NOTE:IBM Champion 2021–2026 · Road & MTB rider (strava.com/athletes/6415499)','END:VCARD'].join('\r\n');
     var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([v],{type:'text/vcard;charset=utf-8'})); a.download='jinsung-son.vcf';
     document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
